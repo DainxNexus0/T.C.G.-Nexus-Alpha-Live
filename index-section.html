@@ -1,0 +1,41 @@
+<!--
+  Drop this markup into your existing HTML file, in place of the
+  <section class="search-section"> and <section class="results-section">
+  blocks you already have. Make sure your <head> links style.css and
+  the bottom of <body> links script.js (both already referenced in
+  your existing file, so likely no change needed there).
+-->
+
+<div class="app">
+  <div class="header">
+    <h1>TCG Nexus</h1>
+    <p class="subtitle">Search live Pokémon card data, prices, and rarity.</p>
+  </div>
+
+  <section class="search-section">
+    <form class="search-form" id="search-form">
+      <input id="search-input" type="search" placeholder="Search cards..." autocomplete="off" />
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+  </section>
+
+  <section class="results-section">
+    <div class="loader hidden" id="loader">
+      <div class="card-deck">
+        <div class="deck-card"></div>
+        <div class="deck-card"></div>
+        <div class="deck-card"></div>
+        <div class="deck-card"></div>
+        <div class="deck-card"></div>
+      </div>
+      <p class="loader-text">Searching cards...</p>
+    </div>
+
+    <div class="no-results hidden" id="no-results">
+      <h2 class="no-results-title">No cards found</h2>
+      <p class="no-results-text">Try a different name or filter.</p>
+    </div>
+
+    <div class="results-grid" id="results-grid"></div>
+  </section>
+</div>
