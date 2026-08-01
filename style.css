@@ -1,0 +1,280 @@
+:root {
+  --bg: #0b0b0f;
+  --bg-elev: #14141a;
+  --text: #f2f2f5;
+  --muted: #b8b8c0;
+  --accent: #ff2d55;
+  --accent-2: #ff6b8a;
+  --card-bg: #101016;
+  --card-border: #2a2a35;
+  --holo-1: #ff2d55;
+  --holo-2: #00d4ff;
+  --holo-3: #ffd400;
+  --gold: #d4af37;
+  --gold-2: #f4e4a6;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  letter-spacing: 0.3px;
+}
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Search */
+.search-section {
+  margin: 16px 0 24px;
+  position: relative;
+}
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+#search-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 45, 85, 0.25);
+}
+.search-btn {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  min-width: 44px;
+  min-height: 44px;
+}
+.search-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: btnShine 4s ease-in-out infinite;
+}
+@keyframes btnShine {
+  0% { left: -60%; }
+  45% { left: 130%; }
+  100% { left: 130%; }
+}
+.search-btn:hover { filter: brightness(1.08); }
+.search-btn:active { transform: translateY(1px); }
+
+/* Results */
+.results-section {
+  min-height: 180px;
+}
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+/* Card */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover { transform: translateY(-3px); }
+
+/* Foil / higher-rarity tier styling */
+.card.is-foil {
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.2), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.card-image-wrap {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: #000;
+  overflow: hidden;
+}
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.card:hover .card-image { transform: scale(1.04); }
+
+.holo-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(120px 120px at 20% 20%, var(--holo-1), transparent 60%),
+    radial-gradient(140px 140px at 80% 30%, var(--holo-2), transparent 60%),
+    radial-gradient(100px 100px at 50% 80%, var(--holo-3), transparent 60%);
+  filter: blur(2px);
+  transition: opacity 0.25s ease;
+}
+.card:hover .holo-overlay { opacity: 0.25; }
+
+/* Foil cards get a constant animated holographic shimmer, not just on hover */
+.card.is-foil .holo-overlay {
+  opacity: 0.35;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(212, 175, 55, 0.5) 35%,
+    var(--gold-2) 45%,
+    var(--holo-1) 55%,
+    var(--holo-2) 65%,
+    transparent 80%
+  );
+  background-size: 220% 220%;
+  animation: holoShift 3.2s ease-in-out infinite;
+  filter: blur(0px);
+}
+@keyframes holoShift {
+  0% { background-position: 0% 0%; opacity: 0.3; }
+  50% { background-position: 100% 100%; opacity: 0.6; }
+  100% { background-position: 0% 0%; opacity: 0.3; }
+}
+.card.is-foil:hover .holo-overlay { opacity: 0.75; }
+
+.card-body {
+  padding: 10px 12px 12px;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.card-name {
+  font-weight: 800;
+  font-size: 15px;
+  margin: 0;
+  line-height: 1.2;
+}
+.card-meta {
+  color: var(--muted);
+  display: grid;
+  gap: 2px;
+}
+.card-price {
+  font-weight: 700;
+  color: var(--accent-2);
+}
+.card.is-foil .card-price { color: var(--gold-2); }
+
+/* Loader */
+.loader {
+  display: grid;
+  place-items: center;
+  gap: 14px;
+  padding: 28px 0 10px;
+}
+.loader.hidden, .no-results.hidden { display: none; }
+.card-deck {
+  position: relative;
+  width: 140px;
+  height: 180px;
+}
+.deck-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1a1a22, #0f0f15);
+  border: 1px solid #2a2a35;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+  animation: shuffle 1.2s ease-in-out infinite;
+}
+.deck-card:nth-child(1) { animation-delay: 0s; }
+.deck-card:nth-child(2) { animation-delay: 0.1s; }
+.deck-card:nth-child(3) { animation-delay: 0.2s; }
+.deck-card:nth-child(4) { animation-delay: 0.3s; }
+.deck-card:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes shuffle {
+  0% { transform: translateX(-20px) rotate(-8deg) scale(0.95); opacity: 0.6; }
+  50% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translateX(20px) rotate(8deg) scale(0.95); opacity: 0.6; }
+}
+
+.loader-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* No results */
+.no-results {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 40px 0 20px;
+  text-align: center;
+}
+.no-results-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.no-results-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-card, .card.is-foil .holo-overlay, .search-btn::after {
+    animation: none !important;
+  }
+}
