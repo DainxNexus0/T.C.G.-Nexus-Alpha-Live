@@ -168,56 +168,7 @@ Enter a card name to access the vault.
 </div>
 
 
-<script>
-
-async function searchCards(){
-
-const name =
-document.getElementById("searchInput").value;
-
-const results =
-document.getElementById("results");
-
-
-if(!name){
-results.innerHTML =
-"<div class='status'>Enter a card name.</div>";
-return;
-}
-
-
-results.innerHTML =
-"<div class='status'>Searching cards...</div>";
-
-
-// API CONNECTION WILL GO HERE
-
-setTimeout(()=>{
-
-results.innerHTML =
-` 
-<div class="card"> 
-
-<h2>${name}</h2>
-
-<div class="badge">
-Rare Vault Scan
-</div>
-
-<p>
-API connection pending...
-</p>
-
-</div>
-`;
-
-},1000);
-
-
-}
-
-</script>
-
+<script src="script.js"></script>
 
 </body>
 </html>
